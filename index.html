@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قطار الإنجليزية</title>
+<meta name="claude:search" content="An English grammar train game with explanations in Arabic. The player visits eight stations: present, perfect and past tenses, the sentence and the paragraph. Each has a short lesson and mixed questions: choose, type the verb, build the sentence, find the mistake, sort. There is also a final exam, a 60-second race and a mistakes review. Illustrated with a yellow train, palms and red city walls. Quiz, tenses trainer, لعبة قواعد.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#b8432f,#2b1420);--on:#fff;--card:light-dark(#fff,#432434);--ink:light-dark(#14283a,#fdeee6);--soft:light-dark(#55636f,#d9bcb8);--line:light-dark(#e3d5cf,#6b4254);--y:#ffc629;--ok:light-dark(#0b7a5b,#62dcb0);--no:light-dark(#b3202c,#ff9a94);--s1:light-dark(#2fa9bd,#0d1c3f);--s2:light-dark(#c9eee6,#4a3a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:500 17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,7vw,52px);line-height:1.1;font-weight:800}h2{font-size:28px;line-height:1.2}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:14px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.en{direction:ltr;unicode-bidi:isolate;text-align:left}.wrap{max-width:980px;margin:auto;padding:0 16px 48px}
+.go{background:var(--y);color:#14283a;font-weight:800;font-size:19px;padding:8px 26px;box-shadow:0 4px 0 #b98400}.go:active{transform:translateY(3px);box-shadow:none}.go[disabled]{opacity:.45;cursor:default}
+.gh{background:none;border:2px solid currentColor;padding:6px 18px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{position:relative;background:linear-gradient(var(--s1),var(--s2))}#top svg{display:block;width:100%;height:clamp(230px,34vw,370px);margin-top:-14px}
+#top{display:flex;flex-direction:column-reverse}#top .t{padding:20px max(16px,calc(50vw - 474px));color:light-dark(#0c2b3c,#fff)}#top .t p{font-weight:700}
+.play #top{display:none}.whl{animation:r 1.6s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes r{to{transform:rotate(-360deg)}}
+.puff{animation:u 3s ease-out infinite}@keyframes u{from{opacity:.9;transform:translate(0,0)}to{opacity:0;transform:translate(70px,-46px)}}
+</style>
+<header id="top"><svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="250" cy="120" r="46" fill="light-dark(#ffe9a8,#f4f1ff)"/>
+<path d="M0 270L130 160 210 215 340 110 470 220 600 140 730 225 880 105 1010 205 1110 150 1200 210V430H0Z" fill="light-dark(#7cc3cc,#33356a)"/>
+<path d="M340 110l-52 42 24-4 20 16 22-18 26 12zM880 105l-54 43 28-6 18 18 26-20 30 14zM600 140l-38 24 22-1 16 11 18-13 22 6z" fill="light-dark(#fff,#b9bfe8)"/>
+<path d="M0 300Q180 230 380 290T760 280 1200 265V430H0Z" fill="light-dark(#e79a78,#5b3252)"/>
+<g fill="light-dark(#d5694c,#7a3a4c)"><path d="M640 312v-52h14v-10h14v10h22v-10h14v10h22v-10h14v10h22v-10h14v10h22v-10h14v10h22v-10h14v10h22v-10h14v10h22v-10h14v10h22v-10h14v10h22v52z"/><path d="M884 312V136h64v176zM898 136v-26h36v26zM904 110q12-22 24 0z"/></g>
+<path d="M932 136h16v176h-16zM924 110h10v26h-10z" fill="light-dark(#b8482f,#5a2839)"/><path d="M916 98V78" stroke="#ffc629" stroke-width="4"/><circle cx="916" cy="88" r="5" fill="#ffc629"/>
+<path d="M902 168q0-14 12-14t12 14v24h-24zM902 224q0-14 12-14t12 14v24h-24zM720 312v-24q0-16 16-16t16 16v24z" fill="light-dark(#6e2418,#ffd36b)"/>
+<g id="palm" stroke-linecap="round" fill="none"><path d="M120 340q14-70 4-128" stroke="light-dark(#7a4630,#2a1626)" stroke-width="12"/><path d="M124 212q-50-26-74 18M124 212q-34-46-70-22M124 212q6-44 46-40M124 212q44-26 72 12M124 212q34 6 42 50M124 212q-30 12-38 46" stroke="light-dark(#1d7a5c,#1b4a50)" stroke-width="11"/></g>
+<use href="#palm" x="960" y="6"/><use href="#palm" x="430" y="28" transform="translate(180 70) scale(.72)"/>
+<path d="M0 392h1200v38H0z" fill="var(--bg)"/><path d="M0 384h1200" stroke="light-dark(#14283a,#d9c7e0)" stroke-width="6"/><path d="M0 394h1200" stroke="light-dark(#5b2a20,#12080f)" stroke-width="10" stroke-dasharray="16 18"/>
+<g fill="#fff"><circle class="puff" cx="392" cy="252" r="15"/><circle class="puff" cx="400" cy="246" r="20" style="animation-delay:1s"/><circle class="puff" cx="396" cy="250" r="12" style="animation-delay:2s"/></g>
+<g><path d="M345 366l-24 14h40z" fill="#14283a"/><path d="M378 268h28l-5 34h-18z" fill="#14283a"/><path d="M350 300h130v64H350q-12-32 0-64z" fill="#ffc629"/><path d="M350 344h130v20H350q-5-10-6-20z" fill="#d99500"/><path d="M474 262h82v102h-82z" fill="#ffc629"/><path d="M536 262h20v102h-20z" fill="#d99500"/><path d="M464 252h102v14H464z" fill="#c02f3b"/><path d="M488 280h40v34h-40z" fill="#bdeaf0"/><path d="M488 280h40l-40 28z" fill="#fff"/><circle cx="348" cy="318" r="9" fill="#fff"/><path d="M420 300v44M446 300v44" stroke="#c02f3b" stroke-width="6"/></g>
+<g id="car"><path d="M556 356h22" stroke="#14283a" stroke-width="7"/><rect x="576" y="276" width="136" height="88" rx="10" fill="#c02f3b"/><path d="M576 340h136v14q0 10-10 10H586q-10 0-10-10z" fill="#8c1c2a"/><path d="M570 268h148v14H570z" fill="#14283a"/><path d="M590 294h30v32h-30zM630 294h30v32h-30zM670 294h30v32h-30z" fill="#ffe9a8"/></g><use href="#car" x="158"/>
+<g id="ws"><g class="whl"><circle cx="384" cy="368" r="15" fill="#14283a"/><path d="M384 356v24M372 368h24" stroke="#fff" stroke-width="4"/></g></g><use href="#ws" x="46"/><use href="#ws" x="130" /><use href="#ws" x="222"/><use href="#ws" x="300"/><use href="#ws" x="380"/><use href="#ws" x="458"/>
+</svg><div class="t"><h1>قطار الإنجليزية</h1><p>ثماني محطات، من الحاضر البسيط إلى الفقرة. اختر محطة واركب.</p></div></header>
+<style>
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 0 18px;align-items:center;font-weight:700}.stats b{color:var(--y);font-size:22px}.stats button{margin-inline-start:auto}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px;padding:0;margin:0;list-style:none}
+.stn{width:100%;height:100%;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;text-align:start;background:var(--card);color:var(--ink);padding:12px 14px}
+.stn i{font:800 24px/52px "Baloo Bhaijaan 2",sans-serif;text-align:center;height:52px;border-radius:50%;background:var(--y);color:#14283a;border:4px solid #14283a;line-height:46px}
+.stn b{display:block;font-size:19px;line-height:1.25}.stn small{font-size:15px;color:var(--soft)}
+.st{direction:ltr;white-space:nowrap}.st svg{width:19px;height:19px}.xt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:14px}
+.xt button{background:#14283a;color:#fff;padding:14px 18px;text-align:start}.xt b{display:block;font-size:21px;color:var(--y);line-height:1.3}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(16px,4vw,30px);margin-top:16px}
+.bar{display:flex;gap:12px;align-items:center;padding-top:12px;flex-wrap:wrap}.bar .gh{padding:4px 14px}.bar span{font-weight:700}.bar .sp{margin-inline-start:auto}
+.rail{position:relative;height:42px;margin-top:8px;border-bottom:5px solid #14283a}.rail::after{content:"";position:absolute;inset:auto 0 -13px;height:7px;background:repeating-linear-gradient(90deg,#0004 0 8px,transparent 8px 20px)}.rail svg{position:absolute;bottom:0;height:36px;width:86px;transition:right .5s}
+.ask{color:var(--soft);font-weight:700}.q{font-size:clamp(21px,5vw,28px);line-height:1.5;font-weight:700;margin:8px 0 18px}.q u{display:inline-block;min-width:74px;text-decoration:none;border-bottom:4px solid var(--y);text-align:center}
+.ops{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.op,.tk,.sg button{background:transparent;border:2px solid var(--line);padding:8px 14px;font-weight:700}.op{font-size:19px;text-align:center}
+@media(hover:hover){.op:not([disabled]):hover,.tk:not([disabled]):hover{border-color:var(--y)}}
+.good{border-color:var(--ok)!important;background:var(--ok)!important;color:light-dark(#fff,#0c2b22)!important}.bad{border-color:var(--no)!important;background:var(--no)!important;color:light-dark(#fff,#330c0c)!important}
+.tks{display:flex;flex-wrap:wrap;gap:8px}.tk{font-size:19px}.tk.off{opacity:.2}.slot{min-height:62px;border-bottom:4px solid var(--y);padding-bottom:8px;margin-bottom:16px}
+#inp{width:100%;font-size:21px;font-weight:700;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:transparent}
+.sr{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}.sr>span{font-weight:700;font-size:18px;flex:1 1 200px}.sg{display:flex;flex-wrap:wrap;gap:6px}.sg button{padding:4px 12px;font-size:16px}.sg .on{background:#14283a;color:#fff;border-color:var(--y)}
+.fb{margin-top:18px;padding-top:14px;border-top:3px solid var(--line)}.fb h3{font-size:22px}.fb .en{font-weight:700;font-size:19px}.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.ls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2px 18px;margin:16px 0 0}.ls dt,.ls dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.ls dt{font-weight:700}.ls dd{font-size:18px}
+.tl{width:100%;max-width:560px;height:auto;display:block;margin:10px auto;direction:ltr}
+.res{text-align:center}.res .st svg{width:58px;height:58px}.big{font-size:52px;font-weight:800;line-height:1.1}.ms{text-align:start;margin-top:18px}.ms>div{border-top:1px solid var(--line);padding:9px 0}
+@media(max-width:520px){.ls{grid-template-columns:1fr}.ls dt{border:0;padding-bottom:0}.ls dd{padding-top:0}}
+</style>
+<main class="wrap" id="app" aria-live="polite"></main>
+<script>{
+const N=[['Present simple','الحاضر البسيط'],['Present continuous','الحاضر المستمر'],['Present perfect','الحاضر التام'],['Present perfect continuous','الحاضر التام المستمر'],['Past simple / continuous','الماضي البسيط والمستمر'],['Past perfect','الماضي التام والتام المستمر'],['The sentence','الجملة وأنواعها'],['The paragraph','الفقرة وأدوات الربط']];
+const PIC=[['ps'],['pc'],['pp'],['ppc'],['sp','pac'],['pap','papc'],[],[]];
+const L=[
+[['عادة، أو حقيقة، أو فعل متكرر','She goes to the gym on Mondays.'],['مع he / she / it نضيف s','He works.'],['بعد does و doesn’t يرجع الفعل إلى أصله','He doesn’t work. Does he work?'],['o, s, sh, ch, x, z: نضيف es','go → goes, watch → watches'],['ساكن ثم y: تصير ies','study → studies, but play → plays'],['ظرف التكرار: بعد be وقبل سائر الأفعال','He is never late. She never goes to bed late.']],
+[['am / is / are + verb-ing','She is working.'],['يقع الآن، أو مؤقت، أو يتغير','The baby is sleeping. Prices are going up.'],['موعد مرتب في المستقبل','We’re having dinner with Anna on Friday.'],['كلمات دالة','now, at the moment, these days, today'],['إملاء ing','write → writing, run → running, lie → lying'],['أفعال الحالة لا تأخذ ing غالبًا','know, like, want, need, believe, own']],
+[['have / has + V3','She has worked.'],['تجربة بلا ذكر الزمن','I have visited Italy three times.'],['ماض له نتيجة الآن','I have lost my keys.'],['for مع المدة، since مع البداية','for two hours, since Monday'],['gone: ما زال هناك. been: زار ورجع','She has gone to Paris. She has been to Paris.'],['زمن منته: لا تستعمل التام','I saw him yesterday.']],
+[['have / has + been + verb-ing','I have been learning Spanish for two years.'],['بدأ في الماضي وما زال مستمرًا','She has been working since 7 a.m.'],['توقف قريبًا وأثره ظاهر','You’re wet! Have you been running?'],['التام للنتيجة والعدد','She’s written three emails.'],['التام المستمر للنشاط والمدة','She’s been writing emails all morning.'],['أفعال الحالة تبقى في البسيط','I have known him for years.']],
+[['البسيط: V2، لحدث تام','Emma passed her exam last year.'],['بعد did و didn’t: أصل الفعل','The car didn’t stop. Did you ring home?'],['be لا يأخذ did','I was ill. The gates weren’t open.'],['المستمر: was / were + verb-ing','It was raining at three o’clock.'],['الطويل مستمر، والقصير الذي قطعه بسيط','While Laura was sitting in the garden, it began to rain.'],['كلمات دالة على البسيط','yesterday, last week, three years ago, in 1977']],
+[['had + V3، مع جميع الضمائر','I had left my wallet at home.'],['ماضي الماضي: وقع قبل فعل ماض آخر','Most of the shops had just closed.'],['had been + verb-ing: مدة حتى لحظة ماضية','I had been watching him for an hour when he spoke.'],['وصلتَ في الوقت','When I switched the TV on, the programme started.'],['فاتتك البداية','When I switched the TV on, the programme had started.'],['كلمات دالة','already, just, before, after, by the time']],
+[['Simple: جملة مستقلة واحدة','My family goes camping every summer.'],['Compound: جملتان مع FANBOYS وقبلها فاصلة','It was cold, yet they went swimming.'],['FANBOYS','for, and, nor, but, or, yet, so'],['Complex: مستقلة وتابعة','When it started to rain, we ran.'],['التابعة الظرفية: فاصلة إذا تقدمت فقط','We ran when it started to rain.'],['who للأشخاص، which للأشياء','My brother, who lives in Rabat, is a doctor.'],['ثلاثة أخطاء','Fragment, Run-on, Comma splice']],
+[['الجملة الرئيسية: الموضوع والفكرة المتحكمة','Topic sentence'],['الجمل الداعمة: شرح وأمثلة','Supporting sentences'],['الجملة الختامية: الفكرة بكلمات أخرى','Concluding sentence'],['الوحدة: فكرة واحدة','Unity'],['الانسجام: ترتيب منطقي','Coherence'],['الاتساق: روابط وضمائر','Cohesion'],['الإضافة، ثم التضاد، ثم النتيجة، ثم الختام','moreover, however, therefore, in short']]];
+// c: choose (first option is right) · w: write · o: order · e: find the mistake · s: sort · p: picture
+const Q=[
+[['c','She ___ to the gym on Mondays.','goes|go|is go|going','عادة مع she، وفعل go يأخذ es.'],
+['c','Water ___ at 100 degrees.','boils|boil|is boil|boiling','حقيقة علمية، و water مفرد مثل it.'],
+['w','She ___ coffee.','not / like','doesn’t like','مع she نقول doesn’t، ثم أصل الفعل.'],
+['w','He ___ the news every evening.','watch','watches','ينتهي watch بـ ch، فنضيف es.'],
+['w','My sister ___ English every day.','study','studies','ساكن ثم y: تتحول إلى ies.'],
+['c','___ he work here?','Does|Do|Is|Are','السؤال مع he يكون بـ Does.'],
+['c','“Does he work?” “Yes, he ___.”','does|do|is|works','الجواب القصير يعيد الفعل المساعد.'],
+['e','He doesn’t works on Friday.','2','He doesn’t work on Friday.','حرف s موجود في doesn’t، فلا يتكرر.'],
+['e','I drinks coffee every morning.','1','I drink coffee every morning.','مع I لا نضيف s.'],
+['o','هو لا يتأخر أبدًا','He is never late.','الظرف بعد فعل be.'],
+['o','هي لا تنام متأخرة أبدًا','She never goes to bed late.','الظرف قبل الفعل العادي.'],
+['o','متى تستيقظ؟','What time does she wake up?','أداة السؤال، ثم does، ثم الفاعل، ثم أصل الفعل.'],
+['s','ماذا نضيف مع he / she / it؟','s|es|ies',[['work',0],['go',1],['study',2],['play',0],['watch',1],['carry',2]],'متحرك ثم y يأخذ s فقط، وساكن ثم y يأخذ ies.'],
+['c','أي ظرف معناه 0%؟','never|rarely|sometimes|often','never تعني أبدًا.']],
+[['c','Be quiet! The baby ___.','is sleeping|sleeps|sleeping|are sleeping','يقع الآن: is + ing.'],
+['w','Listen! Someone ___.','sing','is singing','Listen! تدل على أنه يقع الآن.'],
+['w','They ___ football now.','play','are playing','مع they نستعمل are.'],
+['w','He ___ at the moment.','not / sleep','isn’t sleeping|’s not sleeping','النفي بـ not بعد is.'],
+['w','The cat ___ on the sofa now.','lie','is lying','تتحول ie إلى y قبل ing.'],
+['c','Prices ___ up these days.','are going|is going|going|are go','وضع يتغير، و prices جمع.'],
+['c','I ___ a car.','have|am having|having|has','have هنا ملكية، فهو فعل حالة.'],
+['c','Don’t call me now. I ___ lunch.','am having|am have|having|has','have هنا بمعنى تناول الطعام، فيقبل ing.'],
+['e','I am knowing the answer.','1,2','I know the answer.','know فعل حالة، فلا يأخذ ing.'],
+['e','They are play football now.','2','They are playing football now.','بعد are نحتاج إلى ing.'],
+['o','لنا عشاء مع آنا يوم الجمعة','We are having dinner with Anna on Friday.','موعد مرتب في المستقبل.'],
+['o','ماذا تفعل الآن؟','What are you doing right now?','are قبل الفاعل في السؤال.'],
+['s','ماذا يقع للفعل قبل ing؟','حذف e|تضعيف|بلا تغيير',[['write',0],['run',1],['study',2],['begin',1],['make',0],['open',2]],'لا يضعف open لأن النبر ليس على مقطعه الأخير.'],
+['s','حالة أم حركة؟','حالة|حركة',[['know',0],['run',1],['believe',0],['write',1],['own',0],['cook',1]],'أفعال الحالة لا تأخذ ing غالبًا.'],
+['p','pc','Present continuous|Present simple|Past simple|Present perfect','الموجة فوق now: فعل جار الآن.']],
+[['w','I ___ Korean food.','never / try','have never tried','تجربة حياة. never بين have و V3.'],
+['w','We ___ each other since school.','know','have known','من الماضي إلى الآن مع since.'],
+['w','I ___ my homework yet.','not / finish','haven’t finished','yet تأتي مع النفي في آخر الجملة.'],
+['w','She ___ the office.','already / leave','has already left','already بين has و V3.'],
+['c','I ___ my keys. I can’t open the door now.','have lost|has lost|am lost|losing','ماض له نتيجة الآن.'],
+['c','She has ___ to Paris. She is still there.','gone|been|went|go','ما زالت هناك: gone.'],
+['c','She has ___ to Paris twice. Now she is at home.','been|gone|went|be','زارتها ورجعت: been.'],
+['c','Have you finished ___?','yet|never|since|ever','yet في آخر السؤال.'],
+['c','Have you ___ been to London?','ever|yet|since|for','ever للسؤال عن التجارب.'],
+['c','I ___ him yesterday.','saw|have seen|has seen|seen','yesterday زمن منته، فالماضي البسيط.'],
+['e','I have seen him yesterday.','1,2','I saw him yesterday.','لا يجتمع التام مع yesterday.'],
+['e','I live here since 2020.','1','I have lived here since 2020.','since تحتاج إلى الحاضر التام.'],
+['o','أسكن هنا منذ 2020','I have lived here since 2020.','have + V3، ثم since مع البداية.'],
+['o','هل أكلت السوشي قط؟','Have you ever eaten sushi?','ever قبل V3.'],
+['s','for أم since؟','for|since',[['two hours',0],['Monday',1],['six months',0],['2020',1],['a long time',0],['last week',1]],'for للمدة، و since لنقطة البداية.'],
+['p','pp','Present perfect|Past simple|Present simple|Past continuous','حدث ماض وسهم يصل إلى now.']],
+[['w','I’m exhausted. I ___ since 7 a.m.','work','have been working','نشاط بدأ في الماضي وأثره ظاهر.'],
+['w','I ___ Spanish for two years.','learn','have been learning','نشاط مستمر مع مدة.'],
+['w','It ___ since this morning.','rain','has been raining','مع it نستعمل has.'],
+['c','You’re wet! Have you ___?','been running|been run|running|be running','have + been + ing.'],
+['c','We ___ for the bus for an hour.','have been waiting|has been waiting|have been wait|are been waiting','مع we نستعمل have.'],
+['c','How many books ___ this year?','have you read|have you been reading|you have read|has you read','السؤال عن العدد: التام البسيط.'],
+['c','I ___ the book. It is finished.','have read|have been reading|has read|have reading','النتيجة تمت: التام البسيط.'],
+['e','I have been knowing him for years.','2,3','I have known him for years.','know فعل حالة، فلا يأخذ ing.'],
+['e','She has been work all day.','3','She has been working all day.','بعد been نحتاج إلى ing.'],
+['e','He have been sleeping for hours.','1','He has been sleeping for hours.','مع he نستعمل has.'],
+['o','منذ متى وأنت تقرأ؟','How long have you been reading?','How long يسأل عن المدة.'],
+['o','تكتب الرسائل طوال الصباح','She has been writing emails all morning.','نشاط ومدة: التام المستمر.'],
+['s','أيهما أنسب؟','التام المستمر|التام البسيط',[['How long?',0],['How many?',1],['three emails',1],['all morning',0],['finished',1],['not finished',0]],'المستمر للنشاط والمدة، والبسيط للنتيجة والعدد.'],
+['p','ppc','Present perfect continuous|Present perfect|Present simple|Past perfect','موجة بدأت في الماضي ووصلت إلى now.']],
+[['w','Elvis Presley ___ in 1977.','die','died','سنة منتهية: الماضي البسيط.'],
+['w','Emma ___ her exam last year.','pass','passed','حدث تام في زمن محدد.'],
+['w','While Laura ___ in the garden, it began to rain.','sit','was sitting','الفعل الطويل مع while، ونضعّف t.'],
+['w','They ___ dinner when I arrived.','have','were having','كان جاريًا حين وصلتَ. مع they: were.'],
+['c','The car didn’t ___.','stop|stopped|stopping|stops','بعد didn’t أصل الفعل.'],
+['c','It ___ at three o’clock yesterday.','was raining|were raining|is raining|has rained','جار في لحظة ماضية.'],
+['c','I ___ ill last week.','was|were|did|am','be مع I في الماضي: was.'],
+['e','The car didn’t stopped.','3','The car didn’t stop.','الماضي موجود في didn’t.'],
+['e','Did you rang home?','2','Did you ring home?','الماضي موجود في Did.'],
+['e','I wasn’t knowing where you were.','1,2','I didn’t know where you were.','know فعل حالة.'],
+['o','بينما كنت نائمًا رن الهاتف','While I was sleeping, the phone rang.','الطويل مستمر، والقصير بسيط.'],
+['o','هل اتصلت بالبيت؟','Did you ring home?','Did ثم الفاعل ثم أصل الفعل.'],
+['s','مع أي زمن تأتي الكلمة؟','الماضي البسيط|الحاضر التام',[['yesterday',0],['yet',1],['three years ago',0],['so far',1],['in 1977',0],['since 2020',1]],'الزمن المنتهي للماضي البسيط.'],
+['s','كيف يُصاغ الماضي؟','نضيف ed|فعل شاذ',[['pass',0],['see',1],['begin',1],['work',0],['drive',1],['own',0]],'saw, began, drove أفعال شاذة.'],
+['p','sp','Past simple|Past continuous|Present perfect|Present simple','نقطة واحدة قبل now: حدث انتهى.'],
+['p','pac','Past continuous|Past simple|Present continuous|Past perfect','موجة كلها قبل now: كان مستمرًا.']],
+[['w','I realized that I ___ my wallet at home.','leave','had left','النسيان وقع قبل الانتباه.'],
+['w','When we arrived, they ___ all the tickets.','already / sell','had already sold','البيع وقع قبل وصولنا.'],
+['w','Vicky felt tired because she ___ all day.','work','had been working','مدة قبل لحظة ماضية.'],
+['w','When the company went bankrupt, it ___ money for months.','lose','had been losing','مدة حتى لحظة الإفلاس.'],
+['c','When I switched the TV on, the programme ___. (فاتتك البداية)','had started|started|starts|has started','بدأ قبل أن تشغّل التلفاز.'],
+['c','When I switched the TV on, the programme ___. (وصلت في الوقت)','started|had started|starts|has started','حدثان متتابعان.'],
+['c','Vicky looked upset. I thought she ___.','had been crying|has been crying|had be crying|is crying','سبب نتيجة ظاهرة في الماضي.'],
+['c','The train had left before we reached the station. ما الذي وقع أولًا؟','رحيل القطار|وصولنا|وقعا معًا|لم يقع شيء','الماضي التام هو الأسبق.'],
+['e','She had went home before I arrived.','2','She had gone home before I arrived.','بعد had نستعمل V3.'],
+['e','He had been seeming unwell.','2,3','He had seemed unwell.','seem فعل حالة.'],
+['e','They had being working for hours.','2','They had been working for hours.','had been + ing.'],
+['o','كانت معظم المحلات قد أغلقت للتو','Most of the shops had just closed.','just بين had و V3.'],
+['o','كنت أراقبه منذ ساعة','I had been watching him for an hour.','had been + ing مع المدة.'],
+['p','pap','Past perfect|Past simple|Present perfect|Past continuous','نقطة سبقت نقطة ماضية أخرى.'],
+['p','papc','Past perfect continuous|Past continuous|Present perfect continuous|Past perfect','موجة انتهت عند نقطة ماضية.']],
+[['c','It was cold, ___ they went swimming.','yet|so|for|nor','تضاد مفاجئ.'],
+['c','We want a house, ___ we need to save money.','so|but|nor|yet','نتيجة.'],
+['c','We stayed inside, ___ it was raining.','for|so|or|nor','for هنا بمعنى لأن.'],
+['c','He doesn’t eat meat, ___ does he eat fish.','nor|and|but|so','نفي مضاف، وبعده ينقلب الترتيب.'],
+['c','A pediatrician is a doctor ___ takes care of children.','who|which|what|where','للأشخاص.'],
+['c','The book ___ I bought is useful.','that|who|where|what','للأشياء: which أو that.'],
+['c','My brother, ___ lives in Rabat, is a doctor.','who|that|which|what','بين فاصلتين لا نستعمل that.'],
+['c','أي جملة فاصلتها صحيحة؟','When it rained, we ran.|We ran, when it rained.|When it rained we, ran.|When, it rained we ran.','التابعة الظرفية إذا تقدمت لحقتها فاصلة.'],
+['c','كيف نصحح: I was tired, I slept.','I was tired, so I slept.|I was tired I slept.|I was tired so, I slept.|Because I was tired.','العلاج أداة من FANBOYS أو نقطة.'],
+['c','My brothers and I gave him a present. ما الفاعل؟','My brothers and I|him|a present|gave','نسأل who قبل الفعل.'],
+['c','My brothers and I gave him a present. ما المفعول غير المباشر؟','him|a present|gave|My brothers','him غير مباشر، و a present مباشر.'],
+['e','The man which called you is my teacher.','2','The man who called you is my teacher.','للأشخاص who أو that.'],
+['o','ما إن بدأ المطر حتى جرينا','As soon as it started to rain, we ran.','التابعة أولًا، ثم الفاصلة، ثم المستقلة.'],
+['s','ما نوع الجملة؟','Simple|Compound|Complex',[['My family goes camping every summer.',0],['It was cold, yet they swam.',1],['We ran because it rained.',2],['She sings and dances.',0],['I called, but he didn’t answer.',1]],'فعلان لفاعل واحد لا يجعلان الجملة مركبة.'],
+['s','ما نوع الخطأ؟','Fragment|Run-on|Comma splice',[['Before the test began.',0],['I was tired I slept.',1],['I was tired, I slept.',2],['Because it was raining.',0]],'Fragment ناقصة، و Run-on بلا فاصلة ولا أداة، و Comma splice بفاصلة وحدها.']],
+[['c','أي جملة تذكر الموضوع والفكرة المتحكمة؟','Topic sentence|Supporting sentence|Concluding sentence|Fragment','وتكون غالبًا أول الفقرة.'],
+['c','كل الجمل تخدم فكرة واحدة. ما اسم هذا الشرط؟','Unity|Coherence|Cohesion|Fragment','Unity هي الوحدة.'],
+['c','ترتيب الأفكار منطقي. ما اسم هذا الشرط؟','Coherence|Cohesion|Unity|Run-on','Coherence هو الانسجام.'],
+['c','الجمل مرتبطة بالروابط والضمائر. ما اسم هذا الشرط؟','Cohesion|Coherence|Unity|Topic','Cohesion هو الاتساق.'],
+['c','I read a lot. ___, I have read ten books this semester.','For example|However|In short|Similarly','الجملة الثانية مثال.'],
+['c','I have less free time. ___, I am happy.','However|For example|Similarly|First','تضاد بين الفكرتين.'],
+['c','أي أداة تصلح للختام؟','In short|First|Moreover|For instance','In short و To sum up للختام.'],
+['c','أي أداة تصلح للمقارنة؟','Similarly|Finally|Therefore|However','ومثلها likewise.'],
+['c','ما ترتيب الفقرة؟','Topic, supporting, concluding|Supporting, topic, concluding|Concluding, supporting, topic|Topic, concluding, supporting','رئيسية، ثم داعمة، ثم ختامية.'],
+['w','My life ___ a lot since I started my master’s degree.','change','has changed','من الماضي إلى الآن مع since.'],
+['w','I ___ many new friends so far.','meet','have met','so far من كلمات الحاضر التام.'],
+['o','باختصار، جعلتني أكثر مسؤولية','In short, it has made me more responsible.','أداة الختام ثم فاصلة.'],
+['s','ما وظيفة الأداة؟','إضافة|تضاد|نتيجة',[['moreover',0],['however',1],['therefore',2],['in addition',0],['on the other hand',1],['as a result',2]],'الأدوات تصنع الاتساق.'],
+['s','أين مكان الجملة في الفقرة؟','رئيسية|داعمة|ختامية',[['My life has changed a lot since I started my master’s degree.',0],['First of all, I have met many new friends.',1],['For example, I have read ten books this semester.',1],['In short, this experience has made me more responsible.',2]],'الرئيسية عامة، والداعمة تفصيل، والختامية تلخيص.']]];
+const ASK={c:'اختر الجواب',w:'اكتب الفعل في الزمن المناسب',o:'رتب الكلمات',e:'اضغط على الكلمة الخاطئة',s:'صنّف',p:'أي زمن يمثله هذا الرسم؟'};
+const $=i=>document.getElementById(i),app=$('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),lat=s=>!/[\u0600-\u06ff]/.test(s),B=s=>lat(s)?`<bdi class="en">${esc(s)}</bdi>`:esc(s);
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='english-train-v1';let P={stars:{},wrong:[],fast:0,exam:0,pts:0,snd:1};try{P=Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let S={v:'map'},clock=0;
+const get=id=>{const[a,b]=id.split('-');return Q[a]?.[b]};P.wrong=P.wrong.filter(get);
+const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/n't\b/g,' not').replace(/'ve\b/g,' have').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim();
+let ac;const beep=ok=>{if(!P.snd)return;try{ac=ac||new AudioContext();(ok?[660,880]:[240,180]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=f;o.type=ok?'triangle':'sine';g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}};
+const star=n=>`<span class="st" role="img" aria-label="${n} من 3 نجوم">`+[0,1,2].map(i=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z" fill="${i<n?'#ffc629':'none'}" stroke="${i<n?'#b98400':'currentColor'}" stroke-width="1.500"/></svg>`).join('')+'</span>';
+const mini=`<svg viewBox="0 0 86 36" aria-hidden="true"><path d="M12 6h8l-2 8h-4z" fill="#14283a"/><path d="M6 14h26v16H6q-5-8 0-16z" fill="#ffc629"/><path d="M30 5h18v25H30z" fill="#ffc629"/><path d="M28 3h22v4H28z" fill="#c02f3b"/><path d="M34 10h10v8H34z" fill="#bdeaf0"/><rect x="53" y="8" width="31" height="22" rx="3" fill="#fff"/><path d="M57 13h6v7h-6zM66 13h6v7h-6zM75 13h6v7h-6z" fill="#14283a"/><g fill="#14283a"><circle cx="14" cy="31" r="5"/><circle cx="28" cy="31" r="5"/><circle cx="42" cy="31" r="5"/><circle cx="60" cy="31" r="5"/><circle cx="77" cy="31" r="5"/></g></svg>`;
+function tl(k){const w=(a,b)=>{let d=`M${a} 60`;for(let x=a;x<b;x+=20)d+=`q5 -16 10 0t10 0`;return`<path d="${d}" fill="none" stroke="#e0701a" stroke-width="5" stroke-linecap="round"/>`},d=(x,c='#2a8fd0')=>`<circle cx="${x}" cy="60" r="9" fill="${c}"/>`,a=(x,y)=>`<path d="M${x} 46Q${(x+y)/2} 6 ${y-3} 44" fill="none" stroke="#1f9a6c" stroke-width="4"/><path d="M${y-13} 36l10 9 3-14" fill="none" stroke="#1f9a6c" stroke-width="4"/>`;
+const m={ps:[90,150,210,270,330,390,450].map(x=>d(x)).join(''),pc:w(280,360),pp:d(150)+a(150,320),ppc:w(140,320),sp:d(180),pac:w(110,230),pap:d(110,'#1f9a6c')+d(220)+a(110,220),papc:w(100,220)+d(222)}[k];
+return`<svg class="tl" viewBox="0 0 520 104" role="img" aria-label="رسم على خط الزمن"><path d="M20 60h476M484 50l14 10-14 10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M320 26v66" stroke="#d2323c" stroke-width="3" stroke-dasharray="6 5"/>${m}<g fill="currentColor" font-size="17" font-weight="700" font-family="inherit"><text x="22" y="96">past</text><text x="328" y="96">now</text><text x="440" y="96">future</text></g></svg>`}
+const qid=()=>S.q[S.i],cur=()=>get(qid());
+function prep(){const q=cur();S.done=0;S.val='';S.pick=[];S.sel=-1;S.ok=0;const n=q[0]=='c'||q[0]=='p'?q[2].split('|').length:q[0]=='o'?q[2].split(' ').length:0;let r=[...Array(n).keys()];S.ord=shuf(r);if(q[0]=='o')while(n>1&&S.ord.every((x,i)=>x==i))S.ord=shuf(r);if(q[0]=='s'){S.ord=shuf(q[3].map((_,i)=>i));S.set={}}}
+function start(mode,st){let ids;const all=Q.flatMap((a,i)=>a.map((_,j)=>i+'-'+j));
+if(mode=='st')ids=shuf(Q[st].map((_,j)=>st+'-'+j)).slice(0,10);if(mode=='ex')ids=shuf(Q.flatMap((a,i)=>shuf(a.map((_,j)=>i+'-'+j)).slice(0,i<4?3:2)));if(mode=='rv')ids=shuf(P.wrong).slice(0,15);if(mode=='ra')ids=shuf(all.filter(i=>'cep'.includes(get(i)[0])));
+S={v:'q',mode,st,q:ids,i:0,n:ids.length,good:0,pts:0,run:0,miss:[],left:60};prep();draw();if(mode=='ra')tick()}
+function tick(){clearInterval(clock);clock=setInterval(()=>{if(S.v!='q'||S.mode!='ra')return clearInterval(clock);S.left--;const e=$('left');if(e)e.textContent=S.left;if(S.left<=0)end()},1000)}
+function mark(ok){if(S.done)return;S.done=1;S.ok=ok;const id=qid();beep(ok);if(ok){S.run++;S.pts+=10+Math.min(S.run-1,5)*2;if(S.i<S.n)S.good++;P.wrong=P.wrong.filter(x=>x!=id)}else{S.run=0;if(!S.miss.includes(id))S.miss.push(id);if(!P.wrong.includes(id))P.wrong.push(id);if(S.mode=='st'||S.mode=='rv')S.q.push(id)}save();draw();$('next')?.focus({preventScroll:true});$('next')?.scrollIntoView({block:'nearest'});
+if(S.mode=='ra'&&ok){const at=S.i;setTimeout(()=>{if(S.v=='q'&&S.mode=='ra'&&S.i==at&&S.done)next()},550)}}
+function check(){const q=cur();if(S.done)return next();
+if(q[0]=='w'){if(!norm(S.val))return;mark(q[3].split('|').some(a=>norm(a)==norm(S.val)))}
+if(q[0]=='o'){const w=q[2].split(' ');if(S.pick.length<w.length)return;mark(S.pick.map(i=>w[i]).join(' ')==q[2])}
+if(q[0]=='s'){if(Object.keys(S.set).length<q[3].length)return;mark(q[3].every((x,i)=>S.set[i]==x[1]))}}
+function next(){S.i++;if(S.i>=S.q.length)return end();prep();draw();scrollTo(0,0);$('inp')?.focus()}
+function end(){clearInterval(clock);const r=S.n?S.good/S.n:0;S.stars=r>=.9?3:r>=.7?2:1;P.pts+=S.pts;S.rec=0;if(S.mode=='st')P.stars[S.st]=Math.max(P.stars[S.st]||0,S.stars);if(S.mode=='ex')P.exam=Math.max(P.exam,Math.round(r*20));if(S.mode=='ra'){S.rec=S.good>P.fast;P.fast=Math.max(P.fast,S.good)}S.v='end';save();draw();scrollTo(0,0)}
+const right=q=>q[0]=='c'?(q[1].includes('___')?q[1].replace('___',q[2].split('|')[0]):q[2].split('|')[0]):q[0]=='p'?q[2].split('|')[0]:q[0]=='w'?q[1].replace('___',q[3].split('|')[0]):q[0]=='o'?q[2]:q[0]=='e'?q[3]:q[3].map(x=>x[0]+' : '+q[2].split('|')[x[1]]);
+const showR=q=>{const r=right(q);return Array.isArray(r)?q[3].map(x=>`<div>${B(x[0])}: ${B(q[2].split('|')[x[1]])}</div>`).join(''):lat(r)?`<p class="en">${esc(r)}</p>`:`<p dir="auto">${esc(r)}</p>`};
+const sent=s=>{const m=s.match(/^([^\u0600-\u06ff]+?)\s*(\(?[\u0600-\u06ff].*)$/);const e=t=>esc(t).replace('___','<u>&nbsp;</u>');return lat(s)?`<p class="q en">${e(s)}</p>`:m?`<p class="q en">${e(m[1])}</p><p class="ask">${esc(m[2])}</p>`:/[A-Za-z]/.test(s)&&s.includes(':')?`<p class="ask">${esc(s.split(':')[0])}:</p><p class="q en">${esc(s.split(':')[1].trim())}</p>`:`<p class="q">${esc(s)}</p>`};
+function body(q){const d=S.done?'disabled':'',t=q[0];
+if(t=='c'||t=='p'){const o=q[2].split('|');return(t=='p'?tl(q[1]):sent(q[1]))+`<div class="ops">${S.ord.map(i=>`<button class="op ${S.done?(i==0?'good':i==S.sel?'bad':''):''}" data-a="opt" data-i="${i}" ${d} dir="auto">${esc(o[i])}</button>`).join('')}</div>`}
+if(t=='w')return sent(q[1])+`<p class="ask">الفعل: ${B(q[2])}</p><input id="inp" class="en ${S.done?(S.ok?'good':'bad'):''}" ${S.done?'readonly':''} value="${esc(S.val)}" aria-label="اكتب الجواب" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">`;
+if(t=='o'){const w=q[2].split(' ');return`<p class="q">${esc(q[1])}</p><div class="tks slot en">${S.pick.map((i,k)=>`<button class="tk ${S.done?(S.ok?'good':'bad'):''}" data-a="un" data-i="${k}" ${d}>${esc(w[i])}</button>`).join('')}</div><div class="tks en">${S.ord.map(i=>{const u=S.pick.includes(i);return`<button class="tk ${u?'off':''}" data-a="add" data-i="${i}" ${u?'disabled':d}>${esc(w[i])}</button>`}).join('')}</div>`}
+if(t=='e'){const x=q[2].split(',');return`<div class="tks en" style="margin:14px 0">${q[1].split(' ').map((w,i)=>`<button class="tk ${S.done?(x.includes(''+i)?'good':i==S.sel?'bad':''):''}" data-a="err" data-i="${i}" ${d}>${esc(w)}</button>`).join('')}</div>`}
+const b=q[2].split('|');return`<p class="q" style="margin-bottom:4px">${esc(q[1])}</p>`+S.ord.map(i=>`<div class="sr"><span class="en">${esc(q[3][i][0])}</span><div class="sg">${b.map((n,k)=>`<button class="${S.done?(k==q[3][i][1]?'good':S.set[i]==k?'bad':''):S.set[i]==k?'on':''}" data-a="set" data-i="${i}" data-k="${k}" aria-pressed="${S.set[i]==k}" ${d}>${B(n)}</button>`).join('')}</div></div>`).join('')}
+function draw(){document.body.className=S.v=='map'?'':'play';
+if(S.v=='map'){const n=Object.values(P.stars).reduce((a,b)=>a+b,0);app.innerHTML=`<div class="stats"><span><b>${n}</b> / 24 نجمة</span><span><b>${P.pts}</b> نقطة</span><button class="gh" data-a="snd" aria-pressed="${!!P.snd}">${P.snd?'الصوت مشغّل':'الصوت متوقف'}</button></div><ol class="map">${N.map((s,i)=>`<li><button class="stn" data-a="les" data-i="${i}"><i>${i+1}</i><span><b class="en" style="text-align:right">${s[0]}</b><small>${s[1]}</small></span>${star(P.stars[i]||0)}</button></li>`).join('')}</ol>
+<div class="xt"><button data-a="ex"><b>الامتحان الأخير</b>20 سؤالًا من كل المحطات${P.exam?`. أحسن نتيجة: ${P.exam}/20`:''}</button><button data-a="ra"><b>سباق 60 ثانية</b>${P.fast?`أحسن نتيجة: ${P.fast}`:'كم جوابًا صحيحًا قبل نهاية الوقت؟'}</button><button data-a="rv" ${P.wrong.length?'':'disabled'}><b>محطة الأخطاء</b>${P.wrong.length?`${P.wrong.length} سؤالًا ينتظر التصحيح`:'لا أخطاء الآن'}</button></div>`}
+if(S.v=='les')app.innerHTML=`<div class="bar"><button class="gh" data-a="map">الخريطة</button></div><section class="card"><h2>${N[S.st][1]}</h2><p class="ask en" style="text-align:right">${N[S.st][0]}</p>${PIC[S.st].map(k=>tl(k)+(PIC[S.st].length>1?`<p class="ask" style="text-align:center">${{sp:'Past simple',pac:'Past continuous',pap:'Past perfect',papc:'Past perfect continuous'}[k]}</p>`:'')).join('')}<dl class="ls">${L[S.st].map(x=>`<dt>${esc(x[0])}</dt><dd class="en">${esc(x[1])}</dd>`).join('')}</dl><div class="act"><button class="go" id="next" data-a="play">انطلق: 10 أسئلة</button></div></section>`;
+if(S.v=='q'){const q=cur(),p=S.mode=='ra'?(60-S.left)/60:(S.i+(S.done&&S.ok?1:0))/S.q.length,can=q[0]=='w'||q[0]=='o'||q[0]=='s';
+app.innerHTML=`<div class="bar"><button class="gh" data-a="map">خروج</button>${S.mode=='ra'?`<span>الوقت: <b id="left">${S.left}</b></span><span class="sp">صحيح: ${S.good}</span>`:`<span>${S.i+1} / ${S.q.length}</span><span class="sp">${S.pts} نقطة${S.run>1?` · ${S.run} متتالية`:''}</span>`}</div><div class="rail" role="progressbar" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100" aria-label="تقدم القطار"><div style="position:absolute;inset:0 0 0 86px">${mini.replace('<svg',`<svg style="right:${p*100}%"`)}</div></div>
+<section class="card"><p class="ask">${ASK[q[0]]}</p>${body(q)}${S.done?`<div class="fb"><h3 style="color:var(--${S.ok?'ok':'no'})">${S.ok?(S.run>2?'ممتاز، واصل!':'صحيح'):'ليس بعد. الصواب:'}</h3>${S.ok&&q[0]!='e'?'':showR(q)}<p>${esc(q.at(-1))}</p></div>`:''}<div class="act">${S.done?`<button class="go" id="next" data-a="next">التالي</button>`:can?`<button class="go" id="chk" data-a="chk">تحقق</button>`:''}</div></section>`;able()}
+if(S.v=='end'){const g=S.good,t=S.n;app.innerHTML=`<section class="card res"><h2>${S.mode=='ra'?(S.rec?'رقم قياسي جديد!':'انتهى الوقت'):S.mode=='ex'?'انتهى الامتحان':S.stars==3?'وصلت بامتياز':'وصل القطار'}</h2>${S.mode=='ra'?`<p class="big">${g}</p><p>جوابًا صحيحًا في 60 ثانية</p>`:`${S.mode=='st'?star(S.stars):''}<p class="big" dir="ltr">${g} / ${t}</p><p>صحيح من أول محاولة</p>`}<div class="act" style="justify-content:center"><button class="go" id="next" data-a="again">${S.mode=='rv'&&!P.wrong.length?'الخريطة':'العب مرة أخرى'}</button>${S.mode=='st'&&S.st<7?'<button class="gh" data-a="nx">المحطة التالية</button>':''}<button class="gh" data-a="map">الخريطة</button></div>${S.miss.length?`<div class="ms"><h3>راجع هذه</h3>${S.miss.map(i=>{const q=get(i);return`<div>${q[0]=='c'&&!q[1].includes('___')||q[0]=='s'?`<p>${esc(q[1])}</p>`:''}${showR(q)}<p class="ask">${esc(q.at(-1))}</p></div>`}).join('')}</div>`:''}</section>`}}
+function able(){const c=$('chk');if(!c)return;const q=cur();c.disabled=q[0]=='w'?!norm(S.val):q[0]=='o'?S.pick.length<q[2].split(' ').length:Object.keys(S.set).length<q[3].length}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const i=+b.dataset.i,q=S.v=='q'?cur():0,re=()=>{draw();const f=app.querySelector(`[data-a="${b.dataset.a}"][data-i="${i}"]${b.dataset.k?`[data-k="${b.dataset.k}"]`:''}:not([disabled])`)||($('chk')?.disabled?app.querySelector('[data-a=add]:not([disabled])'):$('chk'));f?.focus({preventScroll:true})};
+({map(){S={v:'map'};draw();scrollTo(0,0)},snd(){P.snd=P.snd?0:1;save();draw()},les(){S={v:'les',st:i};draw();scrollTo(0,0)},play(){start('st',S.st);scrollTo(0,0)},ex(){start('ex');scrollTo(0,0)},ra(){start('ra');scrollTo(0,0)},rv(){start('rv');scrollTo(0,0)},again(){if(S.mode=='rv'&&!P.wrong.length){S={v:'map'};draw()}else start(S.mode,S.st);scrollTo(0,0)},nx(){S={v:'les',st:S.st+1};draw();scrollTo(0,0)},
+opt(){S.sel=i;mark(i==0)},err(){S.sel=i;mark(q[2].split(',').includes(''+i))},add(){S.pick.push(i);re()},un(){S.pick.splice(i,1);re()},set(){S.set[i]=+b.dataset.k;re()},chk:check,next})[b.dataset.a]?.()});
+app.addEventListener('input',e=>{if(e.target.id=='inp'){S.val=e.target.value;able()}});
+addEventListener('keydown',e=>{if(S.v!='q'||e.isComposing)return;if(e.key=='Enter'&&e.target.id=='inp'){e.preventDefault();check()}else if(/^[1-4]$/.test(e.key)&&e.target.id!='inp'&&!S.done)app.querySelectorAll('.op')[e.key-1]?.click()});
+const boot=d=>{if(d&&d.v&&(d.v!='q'||d.q?.every(get)))S=d;draw();if(S.v=='q'&&S.mode=='ra')tick()};
+window.claude?.hot?.snapshot(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}</script></body></html>
